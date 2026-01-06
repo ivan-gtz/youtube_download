@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Master Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <h1><i class="fab fa-youtube"></i> Master <span>Downloader</span></h1>
+            <p>Descarga tus vídeos favoritos con la mejor calidad</p>
+        </header>
+
+        <section class="search-section">
+            <div class="input-wrapper">
+                <input type="text" id="video-url" placeholder="Pega el enlace de YouTube aquí..." spellcheck="false">
+                <button id="fetch-info-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analizando vídeo...</p>
+            </div>
+        </section>
+
+        <section id="video-info" class="video-info-card hidden">
+            <div class="video-preview">
+                <img id="thumbnail" src="" alt="Thumbnail">
+                <div class="video-details">
+                    <h2 id="title">Título del Vídeo</h2>
+                    <p id="author">Autor</p>
+                    <span id="duration" class="badge">0:00</span>
+                </div>
+            </div>
+
+            <div class="options-container">
+                <div class="option-tabs">
+                    <button class="tab-btn active" data-tab="video">Vídeo</button>
+                    <button class="tab-btn" data-tab="audio">Audio</button>
+                </div>
+
+                <div id="video-options-list" class="options-grid tab-content">
+                    <!-- Video options will be injected here -->
+                </div>
+
+                <div id="language-selection" class="language-section hidden">
+                    <h3>Selecciona el idioma del audio</h3>
+                    <div id="language-list" class="language-grid">
+                        <!-- Languages will be injected here -->
+                    </div>
+                    <button id="download-with-lang-btn" class="main-download-btn">Descargar con audio
+                        seleccionado</button>
+                </div>
+
+                <div id="audio-options-list" class="options-grid tab-content hidden">
+                    <!-- Audio options will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="status-message" class="status-container hidden">
+            <div class="status-card">
+                <i class="fas fa-check-circle"></i>
+                <div class="status-text">
+                    <h3>¡Descarga iniciada!</h3>
+                    <p>Revisa la carpeta <strong>downloads</strong> en el directorio de la aplicación.</p>
+                </div>
+                <button id="close-status">Cerrar</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
